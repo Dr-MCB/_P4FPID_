@@ -94,7 +94,7 @@ int  Vmax=150, endy, executionTime, dragged_I, endt, sta, MFtype, face, name_ind
   ODE=6, typing_counter, rulesMode, BaudRate, implication_method=1, aggregation_method=1, Def_method=1, curcounter, Z=45, nomenator, denomenator,
   minWei = 20, maxWei = 100, port_, Y_Translation = -30, noRuleIndex = 1, UlineY = 255, GrCounter = 4, recordTime, GA_Speed = 5, GA_Counter, fitK = 1000, fitN = 2, FrameCounter, FrameCounter2
   , selectedRec = 1, mouseWheelingTimer, SerialTimeLug, individuals, BD_Index = 3, generation, bestElt, rotWheel, debugSpeed = 25, debugtimer
-  , Td, sysIndex = 1, sysMax =1, dispIndex = 2, ProcessIndex=0, movingStep = 1;
+  , Td, sysIndex = 1, sysMax =1, dispIndex = 0, ProcessIndex=0, movingStep = 1;
 
 int[] vd = new int[200];
 int[] maxs = new int[3];
