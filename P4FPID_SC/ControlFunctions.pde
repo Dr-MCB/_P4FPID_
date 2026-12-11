@@ -60,9 +60,14 @@ void FuzzyPIDBlockContinuous() {
     offline_der.set(j, Bound__(Range[2], -Range[2], Kde*(PreviousDerivative)*Range[2]/MaxSaturations[1]));
 
     inference(offline_er.get(j), offline_der.get(j));
-    offline_SetPoint.set(j-1, Input.get(j-1));
 
-    y1 = Defuzzification()/100;
+
+
+    offline_SetPoint.set(j-1, Input.get(j-1));
+    if (!BABS.activated)
+      y1 = Defuzzification();
+    else
+      y1 = Defuzzification()/100;
     y2 = y2 + y1*Ts;
     y3 = y3 + offline_E.get(j)*Ts;
 
@@ -78,6 +83,11 @@ void FuzzyPIDBlockContinuous() {
     offline_ctr.set(j, U);
     offline_sys.set(j, (float) RungKutta());
     resetUniverse();
+
+
+    if (AdaptiveC_b.activated &&  simTik > simulationSteps*0.65  &&  !cycle) {
+    }
+
 
     offline_theta.set(j, UTheta);
     if (j>1)
